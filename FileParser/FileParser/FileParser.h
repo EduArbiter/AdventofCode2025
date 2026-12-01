@@ -9,16 +9,15 @@
 class FileParser
 {
 public:
-	//Members/Get functions
+	//Get functions
 	const bool HasOpened() const;
 	const bool HasParsed() const;
 	const std::fstream& File() const;
 	std::string FileContents() const;
 	std::vector<std::string> ParsedContents() const;
 
-	////Constructors //Might stick with implicit ones
-	//FileParser();
-	//~FileParser();
+	// Destructor
+	~FileParser();
 
 	//Methods
 	bool HandleFile(const std::string& _fileName);

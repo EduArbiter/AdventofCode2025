@@ -31,19 +31,20 @@ std::vector<std::string> FileParser::ParsedContents() const
 	}
 	else
 	{
-		throw new std::bad_exception();
+		return std::vector<std::string>{};
+	}
+}
+
+FileParser::~FileParser()
+{
+	if (m_hasOpened && m_file.is_open())
+	{
+		m_file.close();
 	}
 }
 
 #pragma endregion
 
-//FileParser::FileParser() : hasOpened(false), hasParsed(false)
-//{
-//}
-//
-//FileParser::~FileParser()
-//{
-//}
 
 bool FileParser::HandleFile(const std::string& _fileName)
 {
@@ -66,7 +67,7 @@ bool FileParser::LoadFile(const std::string& fileName)
 	m_file.open(fileName, std::ios::in);
 	m_hasOpened = (m_file.is_open() && m_file.good());
 	
-	return m_hasOpened;  //Returns true on success
+	return m_hasOpened;  //Return true on success
 }
 
 bool FileParser::ReadFile()
