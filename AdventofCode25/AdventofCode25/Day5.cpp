@@ -11,6 +11,7 @@ namespace Day5
 		{
 			return parser.FileContents();
 		}
+		return std::string{};
 	}
 
 	void FillRangesandIDList(Ranges& _ranges, std::vector<long long>& _idList)
@@ -72,8 +73,6 @@ namespace Day5
 	{
 
 		SolvePuzzle();
-
-
-		system("pause");
+		
 	}
 }

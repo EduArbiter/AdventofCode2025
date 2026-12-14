@@ -164,8 +164,8 @@ namespace Day7
 
 	void SolveDay7()
 	{
-		PuzzleMap map = std::move(GetPuzzleMap());
-		assert(map.size() > 0);
+		PuzzleMap map = GetPuzzleMap();
+		assert(!map.empty());
 		PassBeamThrough(map);
 
 		
