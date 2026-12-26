@@ -73,12 +73,23 @@ bool FileParser::LoadFile(const std::string& fileName)
 bool FileParser::ReadFile()
 {
 	if (!m_file.is_open()) { std::cerr << "File can't be read, not open\n"; return false; }
-	std::string line;
+	
 	std::stringstream buffer;
 	buffer << m_file.rdbuf();
 	m_fileContents = buffer.str();
+
+	// Strip the wierd TF-8 BOM if present
+	if(m_fileContents.size() >= 3 &&
+		static_cast<unsigned char>(m_fileContents[0]) == 0xEF &&
+		static_cast<unsigned char>(m_fileContents[1]) == 0xBB &&
+		static_cast<unsigned char>(m_fileContents[2]) == 0xBF)
+	{
+		m_fileContents.erase(0, 3);
+	}
+
 	m_parsedContents.clear();
 	std::stringstream contentsStream(m_fileContents);
+	std::string line;
 
 	while (std::getline(contentsStream, line))
 	{

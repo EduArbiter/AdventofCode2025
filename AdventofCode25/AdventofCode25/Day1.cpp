@@ -48,7 +48,7 @@ namespace Day1
         int dialValue = 50;
 
         //bool isRunning = true;
-        const std::string nameOfFile = "PuzzleInput.txt";
+        const std::string nameOfFile = "Day1Input.txt";
         std::unique_ptr<FileParser> parser(new FileParser());
         std::vector<std::string> ParsedContents;
 
